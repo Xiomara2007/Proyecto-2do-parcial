@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7c5cff">
+  <title>Playland Kids - El Parque Magico del Aprendizaje</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sky-decor" aria-hidden="true">
+    <span class="cloud cloud-one"></span><span class="cloud cloud-two"></span>
+    <span class="floating-star s1">★</span><span class="floating-star s2">✦</span>
+    <span class="floating-star s3">★</span><span class="balloon b1"></span><span class="balloon b2"></span>
+  </div>
+
+  <header class="topbar">
+    <button class="brand" id="homeButton" aria-label="Ir al inicio">
+      <span class="brand-mascot">🐰</span><span>PLAYLAND <b>KIDS</b></span>
+    </button>
+    <div class="stats" aria-label="Estadisticas">
+      <span class="stat-pill"><span>⭐</span><b id="starCount">0</b></span>
+      <span class="stat-pill"><span>🏅</span><b id="medalCount">0</b></span>
+    </div>
+    <button class="icon-button" id="soundToggle" title="Activar o silenciar sonido" aria-label="Activar o silenciar sonido">🔊</button>
+  </header>
+
+  <main>
+    <section class="screen active" id="welcomeScreen">
+      <div class="welcome-card">
+        <div class="welcome-copy">
+          <span class="eyebrow">BIENVENIDOS AL PARQUE</span>
+          <h1>PLAYLAND <span>KIDS</span></h1>
+          <p class="subtitle">¡Aprender nunca fue tan divertido!</p>
+          <div class="welcome-actions">
+            <button class="primary-button" id="startButton">¡Comenzar aventura! <span>➜</span></button>
+            <button class="secondary-button" id="musicButton">🎵 Activar música</button>
+          </div>
+        </div>
+        <div class="welcome-art" aria-label="Lulu en el parque magico">
+          <div class="rainbow" aria-hidden="true"></div>
+          <div class="castle"><span class="castle-tower left"></span><span class="castle-main"></span><span class="castle-tower right"></span></div>
+          <button class="lulu lulu-welcome" id="luluWelcome" aria-label="Hablar con Lulu">
+            <span class="lulu-ear left-ear"></span><span class="lulu-ear right-ear"></span>
+            <span class="lulu-head"><span class="eye left-eye"></span><span class="eye right-eye"></span><span class="nose"></span><span class="smile"></span></span>
+            <span class="lulu-body"></span>
+          </button>
+          <div class="speech-bubble" id="welcomeSpeech">¡Holaaaa, pequeño explorador! ¿Listo para jugar?</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="mapScreen">
+      <div class="section-heading">
+        <div><span class="eyebrow">TU MAPA MÁGICO</span><h2>Elige una aventura</h2></div>
+        <button class="surprise-button" id="surpriseButton"><span>🎁</span> ¿Qué descubriremos hoy?</button>
+      </div>
+      <div class="world-grid" id="worldGrid"></div>
+    </section>
+
+    <section class="screen" id="worldScreen">
+      <div class="world-header">
+        <button class="back-button" id="backToMap">← Mapa</button>
+        <div><span class="eyebrow" id="worldEyebrow"></span><h2 id="worldTitle"></h2></div>
+        <span class="world-progress" id="worldProgress">0/4</span>
+      </div>
+      <div class="game-grid" id="gameGrid"></div>
+    </section>
+
+    <section class="screen" id="creativeScreen">
+      <div class="world-header">
+        <button class="back-button" id="backFromCreative">← Mapa</button>
+        <div><span class="eyebrow">ZONA CREATIVA</span><h2>Pinta con imaginación</h2></div>
+      </div>
+      <div class="creative-layout">
+        <aside class="paint-tools">
+          <label>Colores <input type="color" id="brushColor" value="#ff5a8a"></label>
+          <div class="palette" id="palette"></div>
+          <label>Tamaño <input type="range" id="brushSize" min="3" max="30" value="10"></label>
+          <button class="tool-button" id="eraserButton">🧽 Borrador</button>
+          <button class="tool-button" id="clearCanvas">🗑️ Limpiar</button>
+          <button class="tool-button" id="downloadCanvas">⬇️ Guardar dibujo</button>
+        </aside>
+        <canvas id="drawingCanvas" width="900" height="560" aria-label="Lienzo para dibujar"></canvas>
+      </div>
+    </section>
+
+    <section class="screen" id="progressScreen">
+      <div class="section-heading"><div><span class="eyebrow">MI ESPACIO</span><h2>Mis premios y progreso</h2></div></div>
+      <div class="progress-layout">
+        <div class="progress-summary">
+          <div class="summary-card"><span>⭐</span><b id="progressStars">0</b><small>Estrellas</small></div>
+          <div class="summary-card"><span>🎮</span><b id="progressGames">0</b><small>Juegos</small></div>
+          <div class="summary-card"><span>🗺️</span><b id="progressWorlds">0</b><small>Mundos</small></div>
+        </div>
+        <div class="missions-card"><h3>Misiones</h3><div id="missionsList"></div></div>
+        <div class="diploma-card" id="diplomaCard">
+          <span class="diploma-seal">🏅</span><h3>Diploma de explorador</h3>
+          <p>Otorgado a una persona valiente y curiosa</p>
+          <button class="secondary-button" id="printDiploma">Imprimir diploma</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegacion principal">
+    <button data-screen="mapScreen" class="nav-button active"><span>🗺️</span><small>Mapa</small></button>
+    <button data-screen="creativeScreen" class="nav-button"><span>🎨</span><small>Crear</small></button>
+    <button data-screen="progressScreen" class="nav-button"><span>🏆</span><small>Premios</small></button>
+  </nav>
+
+  <div class="game-modal" id="gameModal" aria-hidden="true">
+    <div class="game-panel">
+      <div class="game-toolbar">
+        <button class="icon-button" id="closeGame" aria-label="Cerrar juego">✕</button>
+        <div><span class="eyebrow" id="gameWorldName"></span><h3 id="gameTitle"></h3></div>
+        <button class="icon-button" id="repeatInstruction" title="Repetir instruccion" aria-label="Repetir instruccion">🔊</button>
+      </div>
+      <p class="game-instruction" id="gameInstruction"></p>
+      <div class="game-content" id="gameContent"></div>
+      <div class="game-footer">
+        <span id="gameScore">Reto: 0/3</span>
+        <button class="primary-button small" id="pauseGame">Pausar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="celebration" id="celebration" aria-live="polite">
+    <div class="celebration-card"><span>🌟</span><h2>¡LO LOGRASTE!</h2><p>¡Eres un gran explorador!</p></div>
+  </div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
